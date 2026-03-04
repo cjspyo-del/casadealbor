@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa de Albor - 결제 안내</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wetland-blue: #1F3A5F;   /* 메인 블루 */
+            --memory-blue: #5F6F86;    /* 서브 블루 */
+            --warm-ivory: #F6F2EA;     /* 배경 아이보리 */
+            --white: #FFFFFF;
+        }
+
+        body { 
+            font-family: 'Nanum Myeongjo', serif; 
+            background-color: var(--warm-ivory); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            color: var(--wetland-blue);
+        }
+
+        .card { 
+            background: var(--white); 
+            padding: 40px 25px; 
+            border-radius: 4px; 
+            box-shadow: 0 10px 40px rgba(31, 58, 95, 0.08); 
+            text-align: center; 
+            width: 85%; 
+            max-width: 320px;
+            border: 1.5px solid var(--warm-ivory);
+        }
+
+        .logo { 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            color: var(--wetland-blue);
+        }
+
+        .slogan {
+            font-size: 0.85rem;
+            color: var(--memory-blue);
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        .account-container {
+            border-top: 1px solid var(--warm-ivory);
+            border-bottom: 1px solid var(--warm-ivory);
+            padding: 30px 0;
+            margin-bottom: 25px;
+            cursor: pointer;
+        }
+
+        .bank-info { 
+            font-size: 0.9rem; 
+            margin-bottom: 12px; 
+            color: var(--memory-blue);
+        }
+
+        .account-number { 
+            font-size: 1.35rem; 
+            font-weight: 700; 
+            color: var(--wetland-blue);
+            text-decoration: underline;
+            text-underline-offset: 8px;
+            text-decoration-thickness: 1px;
+        }
+
+        .tap-notice { 
+            font-size: 0.75rem; 
+            margin-top: 20px; 
+            color: var(--memory-blue);
+            opacity: 0.7;
+        }
+
+        /* 복사 완료 토스트 메시지 */
+        #toast { 
+            position: fixed; 
+            bottom: 40px; 
+            background: var(--wetland-blue); 
+            color: var(--warm-ivory); 
+            padding: 14px 28px; 
+            border-radius: 50px; 
+            display: none; 
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">CASA DE ALBOR</div>
+    <div class="slogan">순천에서 시작되는 기억</div>
+    
+    <div class="account-container" onclick="copyAccount()">
+        <div class="bank-info">농협 (예금주: 최주성)</div>
+        <div class="account-number" id="accountNum">356-2979-9722-03</div>
+        <div class="tap-notice">번호를 터치하면 자동으로 복사됩니다.</div>
+    </div>
+</div>
+
+<div id="toast">계좌번호가 복사되었습니다.</div>
+
+<script>
+    function copyAccount() {
+        const accountText = document.getElementById('accountNum').innerText;
+        // 하이픈 제거 후 숫자만 복사
+        const accountOnlyNumbers = accountText.replace(/-/g, "");
+        
+        const textArea = document.createElement("textarea");
+        textArea.value = accountOnlyNumbers;
+        document.body.appendChild(textArea);
+        textArea.select();
+        
+        try {
+            document.execCommand('copy');
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
+        } catch (err) {
+            alert('복사에 실패했습니다. 번호를 직접 입력해주세요.');
+        }
+        
+        document.body.removeChild(textArea);
+    }
+</script>
+
+</body>
+</html>
